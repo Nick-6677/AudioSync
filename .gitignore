@@ -1,0 +1,7 @@
+*.exe
+*.obj
+*.res
+*.pdb
+*.ilk
+app.ico
+.vs/
