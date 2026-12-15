@@ -17,9 +17,15 @@ Windows 11 x64 &nbsp; · &nbsp; 单文件免安装 &nbsp; · &nbsp; 原生 C++ &
   <img src="docs/edit.png" width="46%" alt="深色模式下的配对编辑页，可分别选择输出设备和麦克风">
 </p>
 
+## 从 v1.0.0 升级
+
+1. 右键托盘图标，选择 **退出**。将[新版 AudioSync.exe](https://github.com/Nick-6677/AudioSync/releases/download/v1.0.1/AudioSync.exe) 放到原目录，替换旧文件并运行。原有配对会保留。
+2. 如需自启，查看 **登录 Windows 时自动启动**。如果下方显示 **旧版启动项**，请把开关关闭后再开启一次。习惯手动启动的用户可以保持关闭。
+3. 设置页显示 **登录后延迟 10 秒启动**，说明计划任务已配置。下次登录 Windows 后等托盘图标出现，从托盘打开设置，应能看到 **本次已自动启动**。
+
 ## 第一次使用
 
-1. 下载 [AudioSync.exe](https://github.com/Nick-6677/AudioSync/releases/latest/download/AudioSync.exe)，放在固定文件夹中双击运行。v1.0.0 的软件界面为简体中文。程序尚未签名，可在[版本说明](https://github.com/Nick-6677/AudioSync/releases/tag/v1.0.0)核对 SHA-256。
+1. 下载 [AudioSync.exe](https://github.com/Nick-6677/AudioSync/releases/latest/download/AudioSync.exe)，放在固定文件夹中双击运行。v1.0.1 的软件界面为简体中文。程序尚未签名，可在[版本说明](https://github.com/Nick-6677/AudioSync/releases/tag/v1.0.1)核对 SHA-256。
 2. 点击 **编辑配对**，为两个不同的声音输出分别选择麦克风。两组可以共用同一支麦克风。如果检测到唯一匹配的 EarPods 或 AULA-G7，程序会自动预填。其他型号请手动选择。
 3. 点击 **完成编辑**，按需保留默认勾选的 **登录 Windows 时自动启动**，然后点 **确认配对并启用**。
 4. 在 Windows 右下角切换一次已配对的输出，检查麦克风是否跟随。启动时程序会保留现有输入。如果希望马上对齐当前配对，右键托盘图标，选择 **立即同步一次**。
@@ -43,7 +49,7 @@ Windows 11 x64 &nbsp; · &nbsp; 单文件免安装 &nbsp; · &nbsp; 原生 C++ &
 
 ## 隐私与兼容性
 
-程序不录音、不联网。设备 ID 和偏好保存在当前用户的 `HKCU\Software\AudioSync`。登录自启使用 `HKCU\Software\Microsoft\Windows\CurrentVersion\Run` 下的 `AudioSync` 项。移除软件时，请先关闭自启，再从托盘退出并删除 EXE。若需清空偏好，可另行删除上述配置键。
+程序不录音、不联网。设备 ID 和偏好保存在当前用户的 `HKCU\Software\AudioSync`。开启自启后，Windows 任务计划程序会在当前用户登录 10 秒后以普通权限启动 AudioSync。设置页会检查任务、登录触发器和程序路径。移除软件时，请先关闭自启，再从托盘退出并删除 EXE。若需清空偏好，可另行删除上述配置键。
 
 已在 Windows 11 x64 上使用 EarPods 和 AULA-G7 实测。程序通过 Windows Core Audio 接收设备变化通知，使用未公开的 PolicyConfig 接口设置默认设备。未来的 Windows 更新可能影响兼容性。
 

@@ -184,7 +184,11 @@ void paint(HWND h,HDC dc){
             for(int i=0;i<2;i++){
                 F y=474.f+54*i;int id=i?Bell:Start;
                 glyph(g,i?BellIcon:Launch,47,y+17,20,p.sub);
-                label(i?L"切换失败时提醒":L"登录 Windows 时自动启动",81,y,345,54,15,p.text,500);
+                if(i)label(L"切换失败时提醒",81,y,345,54,15,p.text,500);
+                else{
+                    label(L"登录 Windows 时自动启动",81,y+4,365,25,15,p.text,500);
+                    label(logonNote(),81,y+28,370,21,12,p.sub);
+                }
                 toggle(id,474,y+15,i?alerts:startOn);
             }
             rounded(g,81,527.5f,437,1,.5f,p.border);
@@ -197,7 +201,7 @@ void paint(HWND h,HDC dc){
                 if(controls().back().id==Sync){
                     if(hot==Sync)rounded(g,414,594,126,36,9,p.tint);
                     label(L"立即同步一次",414,594,126,36,14,p.accent,500,DT_CENTER);
-                }else label(L"v1.0",447,594,90,36,13,p.muted,400,DT_RIGHT);
+                }else label(L"v1.0.1",447,594,90,36,13,p.muted,400,DT_RIGHT);
             }
         }
         if(focusItem)for(auto& b:controls())if(b.id==focusItem)

@@ -18,15 +18,6 @@ S loginId(){
     if(!ok)return {};
     return std::to_wstring(info.AuthenticationId.HighPart)+L"-"+std::to_wstring(info.AuthenticationId.LowPart);
 }
-S runCmd(){
-    wchar_t path[32768]{};GetModuleFileName(nullptr,path,32768);
-    return S(L"\"")+path+L"\" --startup";
-}
-bool startup(bool on){
-    if(on)return putReg(RUN,L"AudioSync",runCmd());
-    auto rv=RegDeleteKeyValue(HKEY_CURRENT_USER,RUN,L"AudioSync");
-    return rv==ERROR_SUCCESS || rv==ERROR_FILE_NOT_FOUND;
-}
 bool complete(const Pairs& p){
     for(auto& pair:p)if(pair.out.id.empty()||pair.in.id.empty())return false;
     return !eq(p[0].out.id,p[1].out.id);

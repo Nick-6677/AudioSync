@@ -14,7 +14,7 @@ if /i not "%VSCMD_ARG_TGT_ARCH%"=="x64" (
     exit /b 1
 )
 set opts=/nologo /std:c++17 /utf-8 /O1 /Oi /GL /Gy /W4 /wd4100 /wd4244 /wd4267 /wd4458 /EHsc /MT /DUNICODE /D_UNICODE /DWIN32_LEAN_AND_MEAN /DNOMINMAX /D_WIN32_WINNT=0x0A00 /guard:cf
-set libs=ole32.lib user32.lib shell32.lib gdi32.lib gdiplus.lib dwmapi.lib advapi32.lib uuid.lib propsys.lib delayimp.lib
+set libs=ole32.lib oleaut32.lib taskschd.lib user32.lib shell32.lib gdi32.lib gdiplus.lib dwmapi.lib advapi32.lib uuid.lib propsys.lib delayimp.lib
 set linkopts=/link /LTCG /opt:ref /opt:icf /DYNAMICBASE /NXCOMPAT /GUARD:CF /CETCOMPAT
 if /i "%~1"=="test" goto :test
 cl %opts% icon.cpp %libs% %linkopts% || exit /b 1

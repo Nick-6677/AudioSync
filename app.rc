@@ -1,8 +1,8 @@
 #pragma code_page(65001)
 1 ICON "app.ico"
 1 VERSIONINFO
-FILEVERSION 1,0,0,0
-PRODUCTVERSION 1,0,0,0
+FILEVERSION 1,0,1,0
+PRODUCTVERSION 1,0,1,0
 FILEOS 0x40004
 FILETYPE 1
 BEGIN
@@ -11,9 +11,9 @@ BEGIN
     BLOCK "080404b0"
     BEGIN
       VALUE "FileDescription","AudioSync 音频联动助手\0"
-      VALUE "FileVersion","1.0.0\0"
+      VALUE "FileVersion","1.0.1\0"
       VALUE "ProductName","AudioSync\0"
-      VALUE "ProductVersion","1.0.0\0"
+      VALUE "ProductVersion","1.0.1\0"
       VALUE "OriginalFilename","AudioSync.exe\0"
     END
   END

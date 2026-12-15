@@ -1,5 +1,6 @@
 #include "engine.h"
 #include "config.h"
+#include "startup.h"
 #include <shellapi.h>
 #include <windowsx.h>
 #include <dwmapi.h>
@@ -22,7 +23,22 @@ Devices outs,ins;
 Pairs edits{};
 S mic,comm;
 bool startOn=true,alerts=true,editing=false,dark=false,trayAdded=false;
-bool failed=false,offline=false;
+bool failed=false,offline=false,startedAtLogon=false;
+Logon::Mode logonMode=Logon::Mode::Off;
+void refreshLogon(){
+    logonMode=Logon::read();
+    startOn=(logonMode==Logon::Mode::Enabled || logonMode==Logon::Mode::Legacy);
+}
+S logonNote(){
+    if(!engine.ready)return L"登录后延迟 10 秒启动";
+    switch(logonMode){
+    case Logon::Mode::Enabled:return startedAtLogon?L"本次已自动启动":L"登录后延迟 10 秒启动";
+    case Logon::Mode::Legacy:return L"旧版启动项，可关闭后重新开启";
+    case Logon::Mode::NeedsRepair:return L"启动任务已停用或路径有变，点击重新设置";
+    case Logon::Mode::Unavailable:return L"无法读取 Windows 任务计划程序";
+    default:return L"已关闭";
+    }
+}
 int hot=0,held=0,focusItem=0;
 F scale=1.f;
 constexpr int W=564,H=644;
@@ -203,11 +219,10 @@ int WINAPI wWinMain(HINSTANCE hi,HINSTANCE,PWSTR args,int){
     auto pause=getReg(CFG,L"PausedLogin");
     engine.paused=engine.ready&&!pause.empty()&&pause==loginId();
     alerts=getReg(CFG,L"Alerts")!=L"0";
-    auto run=getReg(RUN,L"AudioSync");
-    startOn=!engine.ready || !run.empty();
-    if(engine.ready && startOn && !eq(run,runCmd()) && !boot)startOn=startup(true);
+    startedAtLogon=boot;
     connect();
-    if(!boot || !engine.ready || !trayAdded)show();
+    if(boot && engine.ready && listener && trayAdded)Logon::finishMigration();
+    if(!boot || !engine.ready)show();
     MSG m{};
     while(GetMessage(&m,nullptr,0,0)>0){TranslateMessage(&m);DispatchMessage(&m);}
     if(win)hide();

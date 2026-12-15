@@ -24,7 +24,7 @@ void show(){
         scale=fitScale(GetDpiForWindow(win),r);
         SetWindowPos(win,nullptr,(r.left+r.right-px(W))/2,(r.top+r.bottom-px(H))/2,px(W),px(H),SWP_NOZORDER|SWP_NOACTIVATE);
         SendMessage(win,WM_SETICON,ICON_SMALL,(LPARAM)smallIcon);
-        if(engine.ready)startOn=!getReg(RUN,L"AudioSync").empty();
+        if(engine.ready)refreshLogon();
         scan(false,true);theme();
     }
     ShowWindow(win,IsIconic(win)?SW_RESTORE:SW_SHOW);
@@ -80,13 +80,13 @@ void action(int id){
         if(!complete(engine.bindings)){error(L"请先在「编辑配对」中选齐两组设备。");action(Edit);break;}
         if(!savePairs(engine.bindings)){error(L"无法保存配对，请检查当前用户的写入权限。");break;}
         engine.ready=true;engine.output=audio.current(eRender);hot=focusItem=0;
-        if(startOn && !startup(true)){startOn=false;error(L"未能开启自动启动。你仍然可以手动启动 AudioSync。");}
+        if(startOn && !Logon::change(true))error(L"自启任务未能通过验证。请检查 Windows 任务计划程序。");refreshLogon();
         putReg(CFG,L"Alerts",alerts?L"1":L"0");putReg(CFG,L"PausedLogin",L"");scan(false,true);
         break;
     case Power:pauseLink();animate(id);break;
     case Sync:scan(true,true);break;
     case Start:
-        if(engine.ready && !startup(!startOn)){error(L"未能更改当前用户的自动启动设置。");break;}
+        if(engine.ready){bool ok=Logon::change(!startOn);refreshLogon();if(!ok)error(L"未能更改自启任务。请检查 Windows 任务计划程序。");else animate(id);break;}
         startOn=!startOn;animate(id);break;
     case Bell:
         if(engine.ready && !putReg(CFG,L"Alerts",alerts?L"0":L"1")){error(L"未能保存提醒设置。");break;}
@@ -106,6 +106,7 @@ LRESULT CALLBACK panelProc(HWND h,UINT msg,WPARAM w,LPARAM l){
         scale=fitScale(HIWORD(w),mi.rcWork);
         SetWindowPos(h,nullptr,r->left,r->top,px(W),px(H),SWP_NOZORDER|SWP_NOACTIVATE);redraw();return 0;
     }
+    case WM_ACTIVATE:if(LOWORD(w)!=WA_INACTIVE && win && engine.ready){refreshLogon();redraw();}break;
     case WM_SETTINGCHANGE:case WM_THEMECHANGED:if(win)theme();break;
     case WM_SETCURSOR:
         if(LOWORD(l)==HTCLIENT && hot){SetCursor(LoadCursor(nullptr,IDC_HAND));return TRUE;}break;
